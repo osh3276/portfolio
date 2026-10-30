@@ -66,10 +66,10 @@ const {
 			})();
 		</script>
 	</head>
-	<body class="flex flex-col min-h-screen">
-		{
-			showHeader && (
-				<header class="border-b bg-(--bg-1) text-(--fg-1) h-24 px-6 py-6 flex items-center justify-center md:justify-between transition-colors duration-300">
+	<body class="flex flex-col justify-center items-center min-h-screen">
+		<main class="flex flex-col w-full max-w-[1280px] grow">
+			{showHeader && (
+				<header class="bg-[url(/images/clouds.png)] bg-cover bg-position-[50%_50%] h-24 px-7.5 py-7.5 flex items-center justify-between grow w-full transition-colors duration-300">
 					<a
 						href="/"
 						class="text-inherit no-underline hidden md:inline-block"
@@ -87,160 +87,15 @@ const {
 						</nav>
 					</div>
 				</header>
-			)
-		}
+			)}
 
-		<div class="grow w-full">
-			<slot />
-		</div>
+			<div class="grow w-full">
+				<slot />
+			</div>
 
-		{
-			showFooter && (
-				<footer class="bg-(--bg-1) text-(--fg-1) px-4 py-8 border-t border-(--bg-2) font-['Overpass_Mono',monospace]">
-					<div class="mx-auto flex max-w-5xl justify-center">
-						<div class="flex flex-wrap items-center justify-center gap-4 md:gap-8">
-							<label class="sr-only" for="theme-switcher">
-								theme
-							</label>
-							<div class="relative inline-flex items-center">
-								<select
-									id="theme-switcher"
-									aria-label="Theme"
-									class="h-9 appearance-none border border-(--bg-3) bg-(--bg-1) pt-1 pl-2 pr-8 text-sm text-(--fg-1)"
-								>
-									<optgroup label="Flexoki">
-										<option value="flexoki-dark">
-											dark
-										</option>
-										<option value="flexoki-light">
-											light
-										</option>
-									</optgroup>
-									<optgroup label="Gruvbox">
-										<option value="gruvbox-dark">
-											dark
-										</option>
-										<option value="gruvbox-light">
-											light
-										</option>
-									</optgroup>
-									<optgroup label="Solarized">
-										<option value="solarized-dark">
-											dark
-										</option>
-										<option value="solarized-light">
-											light
-										</option>
-									</optgroup>
-									<optgroup label="Nord">
-										<option value="nord">default</option>
-									</optgroup>
-									<optgroup label="Catppuccin">
-										<option value="catppuccin-mocha">
-											mocha
-										</option>
-										<option value="catppuccin-latte">
-											latte
-										</option>
-									</optgroup>
-								</select>
-								<svg
-									class="pointer-events-none absolute right-3 h-3.5 w-3.5 text-(--fg-2)"
-									viewBox="0 0 256 256"
-									fill="currentColor"
-									aria-hidden="true"
-								>
-									<path d="M216.49,104.49a8,8,0,0,1,0,11.31l-80,80a8,8,0,0,1-11.31,0l-80-80a8,8,0,0,1,11.31-11.31L128,176l71.51-71.52A8,8,0,0,1,216.49,104.49Z" />
-								</svg>
-							</div>
-							<a
-								href="https://www.linkedin.com/in/oliver-huang-931947232/"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="flex items-center gap-2 text-base text-(--fg-1) no-underline transition-colors duration-300 hover:text-(--accent-blue)"
-							>
-								<svg
-									class="inline-block h-5 w-5"
-									fill="currentColor"
-									viewBox="0 0 256 256"
-								>
-									<path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z" />
-								</svg>
-								linkedin
-							</a>
-							<a
-								href="https://github.com/osh3276"
-								target="_blank"
-								rel="noopener noreferrer"
-								class="flex items-center gap-2 text-base text-(--fg-1) no-underline transition-colors duration-300 hover:text-(--accent-cyan)"
-							>
-								<svg
-									class="inline-block h-5 w-5"
-									fill="currentColor"
-									viewBox="0 0 256 256"
-								>
-									<path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68Z" />
-								</svg>
-								github
-							</a>
-							<a
-								href="/newsletter"
-								class="flex items-center gap-2 text-base text-(--fg-1) no-underline transition-colors duration-300 hover:text-(--accent-green)"
-							>
-								<svg
-									class="inline-block h-5 w-5"
-									fill="currentColor"
-									viewBox="0 0 256 256"
-								>
-									<path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z" />
-								</svg>
-								newsletter
-							</a>
-							<a
-								href="/rss.xml"
-								class="flex items-center gap-2 text-base text-(--fg-1) no-underline transition-colors duration-300 hover:text-(--accent-magenta)"
-							>
-								<svg
-									xmlns="http://www.w3.org/2000/svg"
-									class="inline-block h-5 w-5"
-									fill="currentColor"
-									viewBox="0 0 256 256"
-								>
-									<rect
-										width="256"
-										height="256"
-										fill="none"
-									/>
-									<path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM76,192a12,12,0,1,1,12-12A12,12,0,0,1,76,192Zm60,0a8,8,0,0,1-8-8,56.06,56.06,0,0,0-56-56,8,8,0,0,1,0-16,72.08,72.08,0,0,1,72,72A8,8,0,0,1,136,192Zm48,0a8,8,0,0,1-8-8A104.11,104.11,0,0,0,72,80a8,8,0,0,1,0-16A120.13,120.13,0,0,1,192,184,8,8,0,0,1,184,192Z" />
-								</svg>
-								rss
-							</a>
-						</div>
-					</div>
-				</footer>
-			)
-		}
-		<script is:inline>
-			(() => {
-				const themeStorageKey = "theme-preference";
-				const switcher = document.getElementById("theme-switcher");
-
-				if (!switcher || !(switcher instanceof HTMLSelectElement)) {
-					return;
-				}
-
-				const activeTheme =
-					document.documentElement.dataset.theme || "flexoki-dark";
-				switcher.value = activeTheme;
-
-				switcher.addEventListener("change", (event) => {
-					const selectedTheme = event.target.value;
-					document.documentElement.dataset.theme = selectedTheme;
-					try {
-						localStorage.setItem(themeStorageKey, selectedTheme);
-					} catch {}
-				});
-			})();
-		</script>
+			{showFooter && (
+				<footer class="bg-(--bg-1) text-(--fg-1) px-4 py-8 border-t border-(--bg-2) font-['Overpass_Mono',monospace]"></footer>
+			)}
+		</main>
 	</body>
 </html>

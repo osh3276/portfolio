@@ -1,190 +1,24 @@
 ---
 import Layout from "../layouts/Layout.astro";
-
-// TODO: fill these in with what you're actually up to
-const now = [
-	{ label: "reading", value: "the iliad, the brothers karamazov" },
-	{ label: "currently", value: "wasting money on vintage bikes" },
-	{ label: "soon", value: "going back to school..." },
-];
-
-const interests = {
-	pens: ["fountain pens", "ink"],
-	cycling: ["bike wrenching", "fixed gear (in progress)"],
-	games: ["warframe", "osu!", "simcity 4"],
-	software: ["banging away at the puter"],
-};
 ---
 
 <Layout title="About - Oliver Huang">
-	<main class="flex flex-col gap-8">
-		<h1>about</h1>
-
-		<section>
+	<main class="flex gap-8 py-7.5 w-full h-full grow">
+		<img
+			src="/images/bike.png"
+			class="w-[280px] h-[1028px] shrink-0 object-cover object-[position:-770px_0]"
+		/>
+		<div class="flex flex-col gap-8 grow min-w-0">
+			<h1>about</h1>
 			<p class="mt-2">
 				I&rsquo;m a third year undergraduate student studying physics
 				and math at the University of Toronto.
 			</p>
-		</section>
-
-		<section>
-			<h2>now</h2>
-			<div class="flex font-['EB_Garamond-08',serif] text-xl my-3">
-				<div
-					class="flex flex-col items-end border-r border-(--fg-1) pr-3 mr-4"
-				>
-					{now.map((item) => <span>{item.label}</span>)}
-				</div>
-				<div class="flex flex-col">
-					{now.map((item) => <span>{item.value}</span>)}
-				</div>
-			</div>
-		</section>
-
-		<section>
-			<h2>interests</h2>
-			<div class="flex font-['EB_Garamond-08',serif] text-xl my-3">
-				<div
-					class="flex flex-col items-end border-r border-(--fg-1) pr-3 mr-4"
-				>
-					{
-						Object.keys(interests).map((category) => (
-							<span>{category}</span>
-						))
-					}
-				</div>
-				<div class="flex flex-col">
-					{
-						Object.values(interests).map((items) => (
-							<span>
-								{items.map((item, i) => (
-									<>
-										{item}
-										{i < items.length - 1 && (
-											<>
-												<span class="split"> - </span>
-											</>
-										)}
-									</>
-								))}
-							</span>
-						))
-					}
-				</div>
-			</div>
-		</section>
-
-		<section>
-			<h2>colophon</h2>
-			<div class="flex font-['EB_Garamond-08',serif] text-xl my-3">
-				<div
-					class="flex flex-col items-end border-r border-(--fg-1) pr-3 mr-4"
-				>
-					<span>stack</span>
-					<span>fonts</span>
-				</div>
-				<div class="flex flex-col">
-					<span>
-						astro <span class="split"> - </span> mdx
-						<span class="split"> - </span> vite <span class="split">
-							-
-						</span>
-						vercel
-					</span>
-					<span>
-						<span style="font-family: 'EB Garamond', serif;"
-							>eb garamond</span
-						>
-						<span class="split"> - </span>
-						<span style="font-family: 'CommitMono'; font-size: 16px"
-							>commit mono</span
-						>
-						<span class="split"> - </span>
-						<span style="font-family: 'Meddon'; font-size: 16px"
-							>meddon</span
-						>
-					</span>
-				</div>
-			</div>
-			<p>
-				The theme colours from <a href="https://stephango.com/flexoki"
-					>Flexoki</a
-				>
-				<span class="split">, </span>
-				<a href="https://github.com/morhetz/gruvbox">Gruvbox</a>
-				<span class="split">, </span>
-				<a href="https://ethanschoonover.com/solarized/">Solarized</a>
-				<span class="split">, </span>
-				<a href="https://www.nordtheme.com">Nord</a>
-				<span class="split">, and </span>
-				<a href="https://catppuccin.com">Catppuccin</a>. Use the theme
-				switcher below to toggle between themes!
-				<br />
-				The site layout was inspired by <a href="https://refact0r.dev"
-					><em>refact0r.dev</em></a
-				>. His website is much cooler than mine.
-			</p>
-			<div class="info pt-10 pb-4">
-				<div
-					class="colors flex flex-wrap justify-center overflow-hidden rounded-full"
-				>
-					<div
-						class="py-1 color w-20 text-center font-['CommitMono',monospace] text-base border-2 border-transparent"
-						style="background: var(--bg-1); border: 2px solid var(--bg-2);"
-					>
-						bg
-					</div>
-					<div
-						class="py-1 color w-20 text-center font-['CommitMono',monospace] text-base border-2 border-transparent"
-						style="background: var(--bg-2);"
-					>
-						bg-2
-					</div>
-					<div
-						class="py-1 color w-20 text-center font-['CommitMono',monospace] text-base border-2 border-transparent"
-						style="background: var(--bg-3);"
-					>
-						bg-3
-					</div>
-					<div
-						class="py-1 color w-20 text-center font-['CommitMono',monospace] text-base border-2 border-transparent"
-						style="background: var(--fg-3); color: var(--bg-1)"
-					>
-						fg-3
-					</div>
-					<div
-						class="py-1 color w-20 text-center font-['CommitMono',monospace] text-base border-2 border-transparent"
-						style="background: var(--fg-2); color: var(--bg-1)"
-					>
-						fg-2
-					</div>
-					<div
-						class="py-1 color w-20 text-center font-['CommitMono',monospace] text-base border-2 border-transparent"
-						style="background: var(--fg-1); color: var(--bg-1)"
-					>
-						fg-1
-					</div>
-					<div
-						class="py-1 color w-20 text-center font-['CommitMono',monospace] text-base border-2 border-transparent"
-						style="background: var(--accent-cyan); color: var(--bg-1)"
-					>
-						cy
-					</div>
-					<div
-						class="py-1 color w-20 text-center font-['CommitMono',monospace] text-base border-2 border-transparent"
-						style="background: var(--accent-magenta); color: var(--bg-1)"
-					>
-						ma
-					</div>
-					<div
-						class="py-1 color w-20 text-center font-['CommitMono',monospace] text-base border-2 border-transparent"
-						style="background: var(--accent-blue); color: var(--bg-1)"
-					>
-						bl
-					</div>
-				</div>
-			</div>
-		</section>
+		</div>
+		<img
+			src="/images/voyagermap.png"
+			class="w-[280px] h-[1028px] object-cover object-:-]"
+		/>
 	</main>
 </Layout>
 

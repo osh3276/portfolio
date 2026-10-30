@@ -1,111 +1,11 @@
-@import url("https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@300;400;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400..900;1,400..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Meddon&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Vollkorn+SC:wght@400;600;700;900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 
 @import "tailwindcss";
-@import "./themes/flexoki.css";
-@import "./themes/gruvbox-dark.css";
-@import "./themes/gruvbox-light.css";
-@import "./themes/solarized-dark.css";
-@import "./themes/solarized-light.css";
-@import "./themes/nord.css";
-@import "./themes/catppuccin-mocha.css";
-@import "./themes/catppuccin-latte.css";
-
-@font-face {
-	font-family: "EB Garamond-08";
-	src: url("/fonts/EBGaramond08-Regular.ttf") format("truetype");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "EB Garamond-08";
-	src: url("/fonts/EBGaramond08-Italic.ttf") format("truetype");
-	font-weight: 400;
-	font-style: italic;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "EB Garamond";
-	src: url("/fonts/EBGaramond12-Regular.ttf") format("truetype");
-	font-weight: 400;
-	font-style: normal;
-	font-display: swap;
-}
-
-@font-face {
-	font-family: "EB Garamond";
-	src: url("/fonts/EBGaramond12-Italic.ttf") format("truetype");
-	font-weight: 400;
-	font-style: italic;
-	font-display: swap;
-}
-
-:root,
-:root[data-theme="flexoki-dark"] {
-	--bg-1: var(--flexoki-base-black);
-	--bg-2: var(--flexoki-base-950);
-	--bg-3: var(--flexoki-base-900);
-	--fg-1: var(--flexoki-base-200);
-	--fg-2: var(--flexoki-base-300);
-	--fg-3: var(--flexoki-base-500);
-	--accent-magenta: var(--flexoki-magenta-light);
-	--accent-blue: var(--flexoki-blue-light);
-	--accent-red: var(--flexoki-red-light);
-	--accent-orange: var(--flexoki-orange-light);
-	--accent-yellow: var(--flexoki-yellow-light);
-	--accent-green: var(--flexoki-green-light);
-	--accent-cyan: var(--flexoki-cyan-light);
-	--accent-purple: var(--flexoki-purple-light);
-	--accent-magenta-light: var(--flexoki-magenta-light);
-	--accent-blue-light: var(--flexoki-blue-light);
-	--accent-red-light: var(--flexoki-red-light);
-	--accent-orange-light: var(--flexoki-orange-light);
-	--accent-yellow-light: var(--flexoki-yellow-light);
-	--accent-green-light: var(--flexoki-green-light);
-	--accent-cyan-light: var(--flexoki-cyan-light);
-	--accent-purple-light: var(--flexoki-purple-light);
-	--code-font: "CommitMono", monospace;
-	color-scheme: dark;
-}
-
-:root[data-theme="flexoki-light"] {
-	--bg-1: var(--flexoki-base-paper);
-	--bg-2: var(--flexoki-base-50);
-	--bg-3: var(--flexoki-base-150);
-	--fg-1: var(--flexoki-base-black);
-	--fg-2: var(--flexoki-base-700);
-	--fg-3: var(--flexoki-base-500);
-	--accent-magenta: var(--flexoki-magenta);
-	--accent-blue: var(--flexoki-blue);
-	--accent-red: var(--flexoki-red);
-	--accent-orange: var(--flexoki-orange);
-	--accent-yellow: var(--flexoki-yellow);
-	--accent-green: var(--flexoki-green);
-	--accent-cyan: var(--flexoki-cyan);
-	--accent-purple: var(--flexoki-purple);
-	--accent-magenta-light: var(--flexoki-magenta-light);
-	--accent-blue-light: var(--flexoki-blue-light);
-	--accent-red-light: var(--flexoki-red-light);
-	--accent-orange-light: var(--flexoki-orange-light);
-	--accent-yellow-light: var(--flexoki-yellow-light);
-	--accent-green-light: var(--flexoki-green-light);
-	--accent-cyan-light: var(--flexoki-cyan-light);
-	--accent-purple-light: var(--flexoki-purple-light);
-	--code-font: "CommitMono", monospace;
-	color-scheme: light;
-}
 
 @layer base {
 	body {
-		@apply bg-(--bg-1) text-(--fg-1) font-['EB_Garamond',sans-serif] leading-8;
+		@apply bg-white text-black font-['EB_Garamond',sans-serif] leading-8;
 		font-feature-settings: "liga" 1;
 		-webkit-font-feature-settings: "liga" 1;
 		-moz-font-feature-settings: "liga" 1;
@@ -118,29 +18,25 @@
 		@apply mt-2;
 	}
 
-	main {
-		@apply mx-auto max-w-4xl px-6 py-8;
-	}
-
 	h1 {
-		@apply font-['EB_Garamond-08',sans-serif] text-5xl italic;
+		@apply font-['Instrument_Serif',sans-serif] text-5xl;
 	}
 
 	h2 {
-		@apply font-['EB_Garamond-08',sans-serif] text-3xl;
+		@apply font-['Instrument_Serif',sans-serif] text-3xl;
 	}
 
 	h3 {
-		@apply font-['EB_Garamond-08',sans-serif] text-2xl;
+		@apply font-['Verdana',sans-serif] text-2xl;
 	}
 
 	p {
-		@apply font-['EB_Garamond-08',sans-serif] text-xl;
+		@apply font-['Verdana',sans-serif] text-xl;
 		font-variant-numeric: oldstyle-nums proportional-nums;
 	}
 
 	a {
-		@apply font-['EB_Garamond-08',serif] relative inline-block underline decoration-transparent transition-[text-decoration] duration-200 text-xl;
+		@apply font-['Verdana',serif] relative inline-block underline decoration-transparent transition-[text-decoration] duration-200 text-xl;
 	}
 
 	a:hover {
@@ -148,7 +44,7 @@
 	}
 
 	li {
-		@apply text-xl font-['EB_Garamond-08',serif];
+		@apply text-xl font-['Verdana',serif];
 	}
 
 	.split {
