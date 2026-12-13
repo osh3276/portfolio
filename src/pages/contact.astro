@@ -3,130 +3,134 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Contact - Oliver Huang">
-	<main>
-		<h1 class="mb-10">contact</h1>
+	<main class="flex gap-8 py-7.5 w-full h-full grow">
+		<img
+			src="/images/sidebanners/cars.png"
+			class="w-[280px] h-[1028px] shrink-0 object-cover"
+		/>
+		<div class="flex flex-col gap-4 grow min-w-0">
+			<h1>contact</h1>
 
-		<section class="mb-10">
-			<p class="mt-2 leading-loose">feel free to reach out to me.</p>
-		</section>
+			<section>
+				<p>Talk to me!</p>
+			</section>
 
-		<section class="mb-10">
-			<h2>some links</h2>
-			<ul class="space-y-2">
-				<li class="flex items-center gap-2 text-lg">
-					<svg
-						class="inline-block h-6 w-6"
-						fill="currentColor"
-						viewBox="0 0 256 256"
-					>
-						<path
-							d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68Z"
-						></path>
-					</svg>
-					<span class="font-semibold">github:</span>
-					<a class="no-underline" href="https://github.com/osh3276"
-						>osh3276</a
-					>
-				</li>
-				<li class="flex items-center gap-2 text-lg">
-					<svg
-						class="inline-block h-6 w-6"
-						fill="currentColor"
-						viewBox="0 0 256 256"
-					>
-						<path
-							d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"
-						></path>
-					</svg>
-					<span class="font-semibold">linkedin:</span>
-					<a
-						class="no-underline"
-						href="https://www.linkedin.com/in/oliver-huang-931947232/"
-						>oliver huang</a
-					>
-				</li>
-				<li class="flex items-center gap-2 text-lg">
-					<svg
-						class="inline-block h-6 w-6"
-						fill="currentColor"
-						viewBox="0 0 256 256"
-					>
-						<path
-							d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"
-						></path>
-					</svg>
-					<span class="font-semibold">email:</span>
-					<a class="no-underline" href="mailto:ohuang4131@gmail.com"
-						>osh3276@gmail.com</a
-					>
-				</li>
-			</ul>
-		</section>
+			<section>
+				<h2>some links</h2>
+				<ul class="space-y-2">
+					<li class="flex items-center gap-2 text-lg">
+						<svg
+							class="inline-block h-6 w-6"
+							fill="currentColor"
+							viewBox="0 0 256 256"
+						>
+							<path d="M208.31,75.68A59.78,59.78,0,0,0,202.93,28,8,8,0,0,0,196,24a59.75,59.75,0,0,0-48,24H124A59.75,59.75,0,0,0,76,24a8,8,0,0,0-6.93,4,59.78,59.78,0,0,0-5.38,47.68A58.14,58.14,0,0,0,56,104v8a56.06,56.06,0,0,0,48.44,55.47A39.8,39.8,0,0,0,96,192v8H72a24,24,0,0,1-24-24A40,40,0,0,0,8,136a8,8,0,0,0,0,16,24,24,0,0,1,24,24,40,40,0,0,0,40,40H96v16a8,8,0,0,0,16,0V192a24,24,0,0,1,48,0v40a8,8,0,0,0,16,0V192a39.8,39.8,0,0,0-8.44-24.53A56.06,56.06,0,0,0,216,112v-8A58.14,58.14,0,0,0,208.31,75.68Z"></path>
+						</svg>
+						<span class="font-semibold">github:</span>
+						<a href="https://github.com/osh3276">osh3276</a>
+					</li>
+					<li class="flex items-center gap-2 text-lg">
+						<svg
+							class="inline-block h-6 w-6"
+							fill="currentColor"
+							viewBox="0 0 256 256"
+						>
+							<path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24ZM96,176a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0ZM88,96a12,12,0,1,1,12-12A12,12,0,0,1,88,96Zm96,80a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140Z"></path>
+						</svg>
+						<span class="font-semibold">linkedin:</span>
+						<a href="https://www.linkedin.com/in/oliver-huang-931947232/">
+							oliver huang
+						</a>
+					</li>
+					<li class="flex items-center gap-2 text-lg">
+						<svg
+							class="inline-block h-6 w-6"
+							fill="currentColor"
+							viewBox="0 0 256 256"
+						>
+							<path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-96,85.15L52.57,64H203.43ZM98.71,128,40,181.81V74.19Zm11.84,10.85,12,11.05a8,8,0,0,0,10.82,0l12-11.05,58,53.15H52.57ZM157.29,128,216,74.18V181.82Z"></path>
+						</svg>
+						<span class="font-semibold">email:</span>
+						<a href="mailto:ohuang4131@gmail.com">
+							osh3276@gmail.com
+						</a>
+					</li>
+				</ul>
+			</section>
 
-		<section>
-			<h2>contact form</h2>
-			<form id="contact-form" class="mt-2 space-y-4">
-				<input
-					type="hidden"
-					name="access_key"
-					value="8cdcaf12-0eab-417e-b881-4f00ef1c45d3"
-				/>
-				<div class="space-y-2">
-					<label
-						for="name"
-						class="block text-lg font-medium tracking-wider"
-						>name</label
-					>
+			<section>
+				<h2>contact form</h2>
+				<form id="contact-form" class="mt-2 space-y-4">
 					<input
-						type="text"
-						id="name"
-						name="name"
-						required
-						class="w-full bg-(--bg-1) border-1 border-(--bg-3) p-2 text-base tracking-[0.05em] transition-colors duration-200 focus:outline-none focus:border-(--accent-magenta)"
+						type="hidden"
+						name="access_key"
+						value="8cdcaf12-0eab-417e-b881-4f00ef1c45d3"
 					/>
-				</div>
+					<div class="space-y-2">
+						<label
+							for="name"
+							class="block text-lg font-['Verdana',sans-serif] font-medium"
+						>
+							name
+						</label>
+						<input
+							type="text"
+							id="name"
+							name="name"
+							placeholder="your name here"
+							required
+							class="input-default px-2"
+						/>
+					</div>
 
-				<div class="space-y-2">
-					<label
-						for="email"
-						class="block text-lg font-medium tracking-wider"
-						>email</label
-					>
-					<input
-						type="email"
-						id="email"
-						name="email"
-						required
-						class="w-full bg-(--bg-1) border-1 border-(--bg-3) p-2 text-base tracking-[0.05em] transition-colors duration-200 focus:outline-none focus:border-(--accent-magenta)"
-					/>
-				</div>
+					<div class="space-y-2">
+						<label
+							for="email"
+							class="block text-lg font-['Verdana',sans-serif] font-medium"
+						>
+							email
+						</label>
+						<input
+							type="email"
+							id="email"
+							name="email"
+							required
+							class="input-default px-2"
+						/>
+					</div>
 
-				<div class="space-y-2">
-					<label
-						for="message"
-						class="block text-lg font-medium tracking-wider"
-						>message</label
-					>
-					<textarea
-						id="message"
-						name="message"
-						rows="5"
-						required
-						class="w-full bg-(--bg-1) border-1 border-(--bg-3) p-2 text-base tracking-[0.05em] transition-colors duration-200 focus:outline-none focus:border-(--accent-magenta)"
-					></textarea>
-				</div>
+					<div class="space-y-2">
+						<label
+							for="message"
+							class="block text-lg font-['Verdana',sans-serif] font-medium"
+						>
+							message
+						</label>
+						<textarea
+							id="message"
+							name="message"
+							rows="5"
+							required
+							class="input-default px-2"
+						></textarea>
+					</div>
 
-				<div>
-					<button
-						type="submit"
-						id="submit-btn"
-						class="bg-(--bg-3) text-(--fg-1) px-4 py-2 text-base tracking-wider transition duration-200 hover:ring-2 hover:ring-(--accent-blue)"
-					>
-						submit
-					</button>
-				</div>
-			</form>
-		</section>
+					<div>
+						<button
+							type="submit"
+							id="submit-btn"
+							class="text-lg underline text-[#0000ff]"
+						>
+							submit
+						</button>
+					</div>
+				</form>
+			</section>
+		</div>
+		<img
+			src="/images/sidebanners/university.png"
+			class="w-[280px] h-[1028px] shrink-0 object-cover"
+		/>
 	</main>
 </Layout>
 

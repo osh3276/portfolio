@@ -1,23 +1,123 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const reading = [
+	"I, Robot by Isaac Asimov",
+	"The Brothers Karamazov by Fyodor Dostoevsky",
+	"A Problem Course in Mathematical Logic by Stefan Bilaniuk",
+	"Principles of Quantum Mechanics by Ramamurti Shankar",
+];
+
+const listening = [
+	"我记得 by Zhao Lei",
+	"Baba O'Riley by The Who",
+	"down by Juna Field",
+];
+
+// entries are written as "Title by Author" so the title can be italicized
+function splitBook(entry: string) {
+	const i = entry.lastIndexOf(" by ");
+	if (i === -1) return { title: entry, author: "" };
+	return { title: entry.slice(0, i), author: entry.slice(i + 4) };
+}
+
+const currently = [
+	"Writing in my blog sometimes",
+	"Messing with bicycles",
+	"Slaving away at schoolwork",
+];
+
+const interests = [
+	"Bicycles",
+	"Video games",
+	"Astro and Quantum Physics",
+	"Fountain pens",
+	"Music",
+	"Interesting graphics",
+	"Graduating",
+];
+
+const disinterests = ["linkedin fomo"];
 ---
 
 <Layout title="About - Oliver Huang">
 	<main class="flex gap-8 py-7.5 w-full h-full grow">
 		<img
-			src="/images/bike.png"
+			src="/images/sidebanners/bike.png"
 			class="w-[280px] h-[1028px] shrink-0 object-cover object-[position:-770px_0]"
 		/>
-		<div class="flex flex-col gap-8 grow min-w-0">
-			<h1>about</h1>
-			<p class="mt-2">
-				I&rsquo;m a third year undergraduate student studying physics
-				and math at the University of Toronto.
-			</p>
+		<div class="flex flex-col gap-8 grow min-w-0 py-8">
+			<div class="flex flex-col gap-0 min-w-0">
+				<h1>about</h1>
+				<p class="mt-2">
+					I&rsquo;m a third year undergraduate student studying
+					physics and math at the University of Toronto.
+				</p>
+			</div>
+			<div class="flex gap-8 grow min-w-0">
+				<!-- column 1 -->
+				<div class="flex flex-col gap-4 p-0 flex-1 min-w-0">
+					<div class="flex flex-col gap-2.5 p-0 min-w-0">
+						<h2>reading</h2>
+						<ul class="list-disc pl-5 leading-none">
+							{reading.map((book) => {
+								const { title, author } = splitBook(book);
+								return (
+									<li>
+										<em>{title}</em>
+										{author && <> by {author}</>}
+									</li>
+								);
+							})}
+						</ul>
+					</div>
+					<div class="flex flex-col gap-2.5 p-0 min-w-0">
+						<h2>listening</h2>
+						<ul class="list-disc pl-5 leading-none">
+							{listening.map((song) => {
+								const { title, author } = splitBook(song);
+								return (
+									<li>
+										<em>{title}</em>
+										{author && <> by {author}</>}
+									</li>
+								);
+							})}
+						</ul>
+					</div>
+				</div>
+				<!-- column 2 -->
+				<div class="flex flex-col gap-4 p-0 flex-1 min-w-0">
+					<div class="flex flex-col gap-2.5 p-0 min-w-0">
+						<h2>currently</h2>
+						<ul class="list-disc pl-5 leading-none">
+							{currently.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</div>
+					<div class="flex flex-col gap-2.5 p-0 min-w-0">
+						<h2>interests</h2>
+						<ul class="list-disc pl-5 leading-none">
+							{interests.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</div>
+					<div class="flex flex-col gap-2.5 p-0 min-w-0">
+						<h2>disinterests</h2>
+						<ul class="list-disc pl-5 leading-none">
+							{disinterests.map((item) => (
+								<li>{item}</li>
+							))}
+						</ul>
+					</div>
+				</div>
+			</div>
 		</div>
 		<img
-			src="/images/voyagermap.png"
-			class="w-[280px] h-[1028px] object-cover object-:-]"
+			src="/images/sidebanners/voyagermap.png"
+			class="w-[280px] h-[1028px] shrink-0 object-cover"
 		/>
 	</main>
 </Layout>

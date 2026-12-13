@@ -3,47 +3,63 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="Newsletter - Oliver Huang">
-	<main>
-		<h1 class="mb-10">newsletter</h1>
+	<main class="flex gap-8 py-7.5 w-full h-full grow">
+		<img
+			src="/images/sidebanners/subway-dithered.png"
+			class="w-[280px] h-[1028px] shrink-0 object-cover"
+		/>
+		<div class="flex flex-col gap-8 grow min-w-0">
+			<h1>newsletter</h1>
 
-		<section class="mb-10">
-			<p class="mt-2 leading-loose">
-				receive an email when i post. unsubscribe anytime.
-			</p>
-		</section>
-
-		<section>
-			<form id="newsletter-form" class="mt-2 space-y-4">
-				<div class="space-y-2">
-					<label
-						for="email"
-						class="block text-lg font-medium tracking-wider"
-						>email</label
-					>
-					<input
-						type="email"
-						id="email"
-						name="email"
-						required
-						placeholder="you@example.com"
-						class="w-full bg-(--bg-1) border-1 border-(--bg-3) p-2 text-base tracking-[0.05em] transition-colors duration-200 focus:outline-none focus:border-(--accent-green)"
-					/>
-				</div>
-
-				<div>
-					<button
-						type="submit"
-						id="submit-btn"
-						class="bg-(--bg-3) text-(--fg-1) px-4 py-2 text-base tracking-wider transition duration-200 hover:ring-2 hover:ring-(--accent-green)"
-					>
-						subscribe
-					</button>
-				</div>
-
-				<p id="status" class="text-lg" role="status" aria-live="polite">
+			<section>
+				<p class="mt-2 leading-loose">
+					receive an email when i post. unsubscribe anytime.
 				</p>
-			</form>
-		</section>
+			</section>
+
+			<section>
+				<h2>subscribe</h2>
+				<form id="newsletter-form" class="mt-2 space-y-4">
+					<div class="space-y-2">
+						<label
+							for="email"
+							class="block text-lg font-['Verdana',sans-serif] font-medium"
+						>
+							email
+						</label>
+						<input
+							type="email"
+							id="email"
+							name="email"
+							required
+							placeholder="you@example.com"
+							class="input-default px-2"
+						/>
+					</div>
+
+					<div>
+						<button
+							type="submit"
+							id="submit-btn"
+							class="text-lg underline text-[#0000ff]"
+						>
+							subscribe
+						</button>
+					</div>
+
+					<p
+						id="status"
+						class="text-lg"
+						role="status"
+						aria-live="polite"
+					></p>
+				</form>
+			</section>
+		</div>
+		<img
+			src="/images/sidebanners/city-dithered.png"
+			class="w-[280px] h-[1028px] shrink-0 object-cover"
+		/>
 	</main>
 </Layout>
 

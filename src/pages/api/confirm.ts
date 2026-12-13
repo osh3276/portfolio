@@ -3,6 +3,7 @@ import {
 	confirmSubscriber,
 	verifyConfirmationToken,
 } from "../../lib/newsletter";
+import { DATABASE_PAUSED_MESSAGE } from "../../lib/messages";
 
 export const prerender = false;
 
@@ -19,8 +20,7 @@ export const GET: APIRoute = async ({ url }) => {
 		return html(page(true));
 	} catch (error) {
 		console.error("confirm error:", error);
-		const detail = error instanceof Error ? error.message : String(error);
-		return html(page(false, detail));
+		return html(page(false, DATABASE_PAUSED_MESSAGE));
 	}
 };
 

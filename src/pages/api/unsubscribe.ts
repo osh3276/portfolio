@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { unsubscribe } from "../../lib/newsletter";
+import { DATABASE_PAUSED_MESSAGE } from "../../lib/messages";
 
 export const prerender = false;
 
@@ -13,7 +14,7 @@ export const GET: APIRoute = async ({ url }) => {
 			ok = await unsubscribe(email);
 		} catch (error) {
 			console.error("unsubscribe error:", error);
-			detail = error instanceof Error ? error.message : String(error);
+			detail = DATABASE_PAUSED_MESSAGE;
 		}
 	}
 

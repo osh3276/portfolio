@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { createClient } from "@supabase/supabase-js";
 import { Resend } from "resend";
+import { supabaseClient } from "./supabase";
 
 export function isValidEmail(email: string): boolean {
 	return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -56,20 +56,9 @@ export function verifyConfirmationToken(token: string): string | null {
 // --- subscriber list, stored in a Supabase Postgres table ---
 // schema in supabase/schema.sql
 
-function supabase() {
-	const url = import.meta.env.SUPABASE_URL as string | undefined;
-	const key = import.meta.env.SUPABASE_SERVICE_ROLE_KEY as string | undefined;
-	if (!url || !key) {
-		throw new Error(
-			"newsletter: set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY",
-		);
-	}
-	return createClient(url, key);
-}
-
 /** Adds the subscriber to the list (idempotent by email). */
 export async function confirmSubscriber(email: string): Promise<void> {
-	const { error } = await supabase()
+	const { error } = await supabaseClient()
 		.from("subscribers")
 		.upsert({ email: normalizeEmail(email) }, { onConflict: "email" });
 	if (error) throw new Error(error.message);
@@ -77,7 +66,7 @@ export async function confirmSubscriber(email: string): Promise<void> {
 
 /** Removes a subscriber. Returns false if they weren't on the list. */
 export async function unsubscribe(email: string): Promise<boolean> {
-	const { error, count } = await supabase()
+	const { error, count } = await supabaseClient()
 		.from("subscribers")
 		.delete({ count: "exact" })
 		.eq("email", normalizeEmail(email));

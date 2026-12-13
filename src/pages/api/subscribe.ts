@@ -4,6 +4,7 @@ import {
 	isValidEmail,
 	sendConfirmationEmail,
 } from "../../lib/newsletter";
+import { DATABASE_PAUSED_MESSAGE } from "../../lib/messages";
 
 export const prerender = false;
 
@@ -27,11 +28,7 @@ export const POST: APIRoute = async ({ request }) => {
 		});
 	} catch (error) {
 		console.error("subscribe error:", error);
-		const detail = error instanceof Error ? error.message : String(error);
-		return json(
-			{ ok: false, message: `something went wrong: ${detail}` },
-			500,
-		);
+		return json({ ok: false, message: DATABASE_PAUSED_MESSAGE }, 500);
 	}
 };
 

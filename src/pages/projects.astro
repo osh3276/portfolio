@@ -1,36 +1,30 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import Card from "../components/Card.astro";
 import projects from "../data/projects.json";
-
-interface ProjectData {
-	href: string;
-	imageSrc: string;
-	title: string;
-	subtitle: string;
-}
 ---
 
 <Layout title="Projects - Oliver Huang">
-	<div
-		class="self-stretch py-8 flex justify-center items-start overflow-hidden"
-	>
-		<div class="w-full max-w-[calc(3*380px+4rem)] flex flex-col gap-8 px-6">
+	<main class="flex gap-8 py-7.5 w-full h-full grow">
+		<img
+			src="/images/sidebanners/university.png"
+			class="w-[280px] h-[1028px] shrink-0 object-cover"
+		/>
+		<div class="flex flex-col gap-8 grow min-w-0">
 			<h1>projects</h1>
-			<div
-				class="inline-flex justify-start items-stretch gap-8 overflow-hidden flex-wrap"
-			>
-				{
-					projects.map((project) => (
-						<Card
-							href={project.href}
-							imageSrc={project.imageSrc}
-							title={project.title}
-							subtitle={project.subtitle}
-						/>
-					))
-				}
-			</div>
+			<section class="flex flex-col">
+				{projects.map((project) => (
+					<div class="mt-3 flex flex-col">
+						<a href={project.href}>
+							<p class="font-bold">{project.title}</p>
+						</a>
+						<p class="text-(--fg-2)">{project.subtitle}</p>
+					</div>
+				))}
+			</section>
 		</div>
-	</div>
+		<img
+			src="/images/sidebanners/city-dithered.png"
+			class="w-[280px] h-[1028px] shrink-0 object-cover"
+		/>
+	</main>
 </Layout>

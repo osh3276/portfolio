@@ -26,22 +26,32 @@ function formatDate(dateString: string) {
 ---
 
 <Layout title={`${post.data.title} - Oliver Huang`}>
-	<main>
-		<article class="post-body">
-			<div class="mb-10 flex flex-col">
-				<h1>{post.data.title}</h1>
-				<div class="flex justify-between">
-					{post.data.subtitle && <p>{post.data.subtitle}</p>}
-					<p class="text-2xl">{formatDate(post.data.date)}</p>
+	<main class="flex gap-8 py-7.5 w-full h-full grow">
+		<img
+			src="/images/sidebanners/city-dithered.png"
+			class="w-[280px] h-[1028px] shrink-0 object-cover"
+		/>
+		<div class="flex flex-col gap-4 grow min-w-0">
+			<article class="post-body">
+				<div class="mb-8 gap-2 flex flex-col">
+					<h1>{post.data.title}</h1>
+					<div class="flex justify-between">
+						{post.data.subtitle && <p>{post.data.subtitle}</p>}
+						<p class="text-lg">{formatDate(post.data.date)}</p>
+					</div>
 				</div>
-			</div>
-			<div class="post-content">
-				<Content />
-			</div>
-			<div class="flex justify-between mt-5">
-				<p class="text-2xl text-right font-['Meddon']">osh</p>
-			</div>
-		</article>
+				<div class="post-content">
+					<Content />
+				</div>
+				<div class="flex justify-between mt-5">
+					<p class="text-2xl text-right font-['Meddon']">osh</p>
+				</div>
+			</article>
+		</div>
+		<img
+			src="/images/sidebanners/subway-dithered.png"
+			class="w-[280px] h-[1028px] shrink-0 object-cover"
+		/>
 	</main>
 </Layout>
 
@@ -136,11 +146,9 @@ function formatDate(dateString: string) {
 		line-height: 1.2;
 	}
 
-	/* cyan links in blog posts */
+	/* links in blog posts */
 	:global(.post-body .post-content a) {
-		color: var(--accent-cyan);
 		text-decoration: underline;
-		text-decoration-color: var(--accent-cyan);
 	}
 
 	:global(.post-body .post-content a:hover) {

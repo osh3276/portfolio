@@ -5,17 +5,13 @@
 
 @layer base {
 	body {
-		@apply bg-white text-black font-['EB_Garamond',sans-serif] leading-8;
+		@apply bg-white text-black text-sm font-['Verdana',sans-serif] leading-8;
 		font-feature-settings: "liga" 1;
 		-webkit-font-feature-settings: "liga" 1;
 		-moz-font-feature-settings: "liga" 1;
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: antialiased;
 		font-feature-settings: "onum" 1;
-	}
-
-	ul {
-		@apply mt-2;
 	}
 
 	h1 {
@@ -31,20 +27,26 @@
 	}
 
 	p {
-		@apply font-['Verdana',sans-serif] text-xl;
+		@apply font-['Verdana',sans-serif] text-xl leading-tight;
 		font-variant-numeric: oldstyle-nums proportional-nums;
 	}
 
 	a {
-		@apply font-['Verdana',serif] relative inline-block underline decoration-transparent transition-[text-decoration] duration-200 text-xl;
+		@apply font-['Verdana',serif] relative inline-block underline decoration-current transition-[text-decoration] duration-200 text-lg;
+		color: #0000ff;
 	}
 
 	a:hover {
 		@apply cursor-pointer decoration-current;
 	}
 
+	/* header nav keeps the theme's text color */
+	header a {
+		color: inherit;
+	}
+
 	li {
-		@apply text-xl font-['Verdana',serif];
+		@apply text-xl font-['Verdana',serif] mt-[-1];
 	}
 
 	.split {
@@ -71,5 +73,17 @@
 	:not(pre) > code {
 		@apply bg-(--bg-2) px-1.5 py-0.5 rounded text-sm border border-(--bg-3);
 		font-family: var(--code-font) !important;
+	}
+}
+
+@layer components {
+	/* Browser-native input look. `all: revert` undoes Tailwind's preflight
+	   resets; box-sizing/border-box and width are re-applied because the UA
+	   default is content-box, which would overflow the container. */
+	.input-default {
+		all: revert;
+		box-sizing: border-box;
+		width: 100%;
+		font: inherit;
 	}
 }

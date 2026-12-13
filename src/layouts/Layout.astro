@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import "prismjs/themes/prism-tomorrow.css";
+import Footer from "../components/Footer.astro";
 
 interface Props {
 	title: string;
@@ -93,9 +94,46 @@ const {
 				<slot />
 			</div>
 
-			{showFooter && (
-				<footer class="bg-(--bg-1) text-(--fg-1) px-4 py-8 border-t border-(--bg-2) font-['Overpass_Mono',monospace]"></footer>
-			)}
+			{showFooter && <Footer />}
 		</main>
+
+		<script>
+			// Keep the Supabase project from pausing: ping on every page view and
+			// on link clicks, at most once per 30s per tab. Failures are expected
+			// when the db is paused and are swallowed so the site keeps working.
+			const PING_THROTTLE_MS = 30_000;
+			const PING_STORAGE_KEY = "db-keepalive-last-ping";
+
+			const keepDatabaseAwake = () => {
+				try {
+					const last = Number(
+						sessionStorage.getItem(PING_STORAGE_KEY) ?? 0,
+					);
+					if (Date.now() - last < PING_THROTTLE_MS) return;
+					sessionStorage.setItem(
+						PING_STORAGE_KEY,
+						String(Date.now()),
+					);
+				} catch {
+					// storage unavailable (e.g. private mode): ping anyway
+				}
+
+				void fetch("/api/ping", {
+					method: "POST",
+					keepalive: true,
+				}).catch(() => {});
+			};
+
+			keepDatabaseAwake();
+
+			document.addEventListener("click", (event) => {
+				if (
+					event.target instanceof Element &&
+					event.target.closest("a")
+				) {
+					keepDatabaseAwake();
+				}
+			});
+		</script>
 	</body>
 </html>
