@@ -91,10 +91,12 @@ export async function sendConfirmationEmail(
 		to: [email],
 		subject: "confirm your newsletter subscription",
 		html: `
-			<h1>almost there</h1>
-			<p>click the link below to confirm your subscription:</p>
-			<p><a href="${confirmUrl}">confirm subscription</a></p>
-			<p>if you didn't sign up for this, you can ignore this email.</p>
+			<div style="font-family: Verdana, Geneva, sans-serif; color: #000000; font-size: 16px; line-height: 1.35;">
+				<h1 style="margin: 0 0 16px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.1; color: #000000;">almost there</h1>
+				<p style="margin: 0 0 16px;">click the link below to confirm your subscription:</p>
+				<p style="margin: 0 0 16px;"><a href="${confirmUrl}" style="color: #0000ff; text-decoration: underline;">confirm subscription</a></p>
+				<p style="margin: 0;">if you didn't sign up for this, you can ignore this email.</p>
+			</div>
 		`,
 	});
 	if (error) throw new Error(error.message);

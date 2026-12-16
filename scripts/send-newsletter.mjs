@@ -113,8 +113,8 @@ for (const subscriber of subscribers) {
 		.replaceAll("{{SITE_URL}}", siteUrl)
 		.replaceAll(
 			"{{UNSUBSCRIBE}}",
-			`<p style="font-size: 12px; color: #878580">
-				<a href="${unsubscribeUrl}" style="color: #878580; text-decoration: underline">unsubscribe</a>
+			`<p style="margin: 8px 0 0; font-size: 12px; color: #555555;">
+				<a href="${unsubscribeUrl}" style="color: #555555; text-decoration: underline">unsubscribe</a>
 			</p>`,
 		);
 
