@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import {
 	createConfirmationToken,
+	isSubscribed,
 	isValidEmail,
 	sendConfirmationEmail,
 } from "../../lib/newsletter";
@@ -17,6 +18,13 @@ export const POST: APIRoute = async ({ request }) => {
 			return json(
 				{ ok: false, message: "that email doesn't look right" },
 				400,
+			);
+		}
+
+		if (await isSubscribed(email)) {
+			return json(
+				{ ok: false, message: "that email is already subscribed" },
+				409,
 			);
 		}
 

@@ -56,6 +56,17 @@ export function verifyConfirmationToken(token: string): string | null {
 // --- subscriber list, stored in a Supabase Postgres table ---
 // schema in supabase/schema.sql
 
+/** Returns true if the email is already on the subscriber list. */
+export async function isSubscribed(email: string): Promise<boolean> {
+	const { data, error } = await supabaseClient()
+		.from("subscribers")
+		.select("email")
+		.eq("email", normalizeEmail(email))
+		.maybeSingle();
+	if (error) throw new Error(error.message);
+	return data !== null;
+}
+
 /** Adds the subscriber to the list (idempotent by email). */
 export async function confirmSubscriber(email: string): Promise<void> {
 	const { error } = await supabaseClient()
