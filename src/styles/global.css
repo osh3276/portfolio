@@ -27,7 +27,7 @@
 	}
 
 	p {
-		@apply font-['Verdana',sans-serif] text-xl leading-tight;
+		@apply font-['Verdana',sans-serif] text-lg leading-tight;
 		font-variant-numeric: oldstyle-nums proportional-nums;
 	}
 
