@@ -1,12 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SideBanner from "../components/SideBanner.astro";
 
 const reading = ["The Brothers Karamazov by Fyodor Dostoyevsky"];
 
 const listening = [
+	"DOWN by Juna Field",
+	"STRESSTEST by Juna Field",
 	"DPTEBS2 by Zhnoi",
-	"我记得 by Zhao Lei",
-	"down by Juna Field",
 ];
 
 // entries are written as "Title by Author" so the title can be italicized
@@ -18,7 +19,7 @@ function splitBook(entry: string) {
 
 const currently = [
 	"writing in my blog sometimes",
-	"messing with bicycles",
+	"messing with code and bicycles",
 	"slaving away at schoolwork",
 ];
 
@@ -29,23 +30,25 @@ const interests = [
 	"vintage tech",
 	"fountain pens",
 	"music",
-	"interesting graphics",
 	"graduating",
 ];
 
-const disinterests = ["linkedin fomo"];
+const disinterests = ["linkedin fomo", "being trapped on this earth"];
+
+const interestHalf = Math.ceil(interests.length / 2);
+const interestColumns = [
+	interests.slice(0, interestHalf),
+	interests.slice(interestHalf),
+];
 ---
 
 <Layout title="About - Oliver Huang">
 	<main class="flex gap-8 py-7.5 px-6 lg:px-0 w-full h-full grow">
-		<img
-			src="/images/sidebanners/bike.png"
-			class="hidden lg:block w-[280px] h-[1028px] shrink-0 object-cover object-[position:-770px_0]"
-		/>
-		<div class="flex flex-col gap-8 grow min-w-0">
+		<SideBanner src="/images/sidebanners/japancity.png" position="-770px" />
+		<div class="flex flex-col gap-4 grow min-w-0">
 			<h1>about</h1>
 			<div class="flex flex-col gap-0 min-w-0">
-				<p class="mt-2">
+				<p>
 					I&rsquo;m a third year undergraduate student studying
 					physics and math at the University of Toronto.
 				</p>
@@ -55,7 +58,7 @@ const disinterests = ["linkedin fomo"];
 				<div class="flex flex-col gap-4 p-0 flex-1 min-w-0">
 					<div class="flex flex-col gap-2.5 p-0 min-w-0">
 						<h2>reading</h2>
-						<ul class="list-disc pl-5 leading-none">
+						<ul class="list-disc pl-5">
 							{reading.map((book) => {
 								const { title, author } = splitBook(book);
 								return (
@@ -69,7 +72,7 @@ const disinterests = ["linkedin fomo"];
 					</div>
 					<div class="flex flex-col gap-2.5 p-0 min-w-0">
 						<h2>listening</h2>
-						<ul class="list-disc pl-5 leading-none">
+						<ul class="list-disc pl-5">
 							{listening.map((song) => {
 								const { title, author } = splitBook(song);
 								return (
@@ -86,7 +89,7 @@ const disinterests = ["linkedin fomo"];
 				<div class="flex flex-col gap-4 p-0 flex-1 min-w-0">
 					<div class="flex flex-col gap-2.5 p-0 min-w-0">
 						<h2>currently</h2>
-						<ul class="list-disc pl-5 leading-none">
+						<ul class="list-disc pl-5">
 							{currently.map((item) => (
 								<li>{item}</li>
 							))}
@@ -94,15 +97,19 @@ const disinterests = ["linkedin fomo"];
 					</div>
 					<div class="flex flex-col gap-2.5 p-0 min-w-0">
 						<h2>interests</h2>
-						<ul class="list-disc pl-5 leading-none">
-							{interests.map((item) => (
-								<li>{item}</li>
+						<div class="flex justify-between">
+							{interestColumns.map((column) => (
+								<ul class="list-disc pl-5">
+									{column.map((item) => (
+										<li>{item}</li>
+									))}
+								</ul>
 							))}
-						</ul>
+						</div>
 					</div>
 					<div class="flex flex-col gap-2.5 p-0 min-w-0">
 						<h2>disinterests</h2>
-						<ul class="list-disc pl-5 leading-none">
+						<ul class="list-disc pl-5">
 							{disinterests.map((item) => (
 								<li>{item}</li>
 							))}
@@ -110,11 +117,21 @@ const disinterests = ["linkedin fomo"];
 					</div>
 				</div>
 			</div>
+			<div class="flex flex-col gap-2">
+				<h2>image of the month</h2>
+				<img src="images/wallpaper.jpg" alt="" />
+				<p class="text-sm">
+					Cole, Thomas.{" "}
+					<em>
+						A View of the Mountain Pass Called the Notch of the
+						White Mountains (Crawford Notch).
+					</em>{" "}
+					1839. Oil on canvas. National Gallery of Art, Washington,
+					DC.
+				</p>
+			</div>
 		</div>
-		<img
-			src="/images/sidebanners/voyagermap.png"
-			class="hidden lg:block w-[280px] h-[1028px] shrink-0 object-cover"
-		/>
+		<SideBanner src="/images/sidebanners/bladerunner.png" />
 	</main>
 </Layout>
 

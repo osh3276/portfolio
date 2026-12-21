@@ -1,6 +1,12 @@
 ---
 import { getCollection, render } from "astro:content";
+import { readdirSync } from "node:fs";
 import Layout from "../../layouts/Layout.astro";
+import SideBanner from "../../components/SideBanner.astro";
+
+const sideBanners = readdirSync("public/images/sidebanners")
+	.filter((file) => /\.(png|jpe?g|webp|gif|avif)$/i.test(file))
+	.map((file) => `/images/sidebanners/${file}`);
 
 export async function getStaticPaths() {
 	const posts = await getCollection("blog");
@@ -27,10 +33,7 @@ function formatDate(dateString: string) {
 
 <Layout title={`${post.data.title} - Oliver Huang`}>
 	<main class="flex gap-8 py-7.5 px-6 lg:px-0 w-full h-full grow">
-		<img
-			src="/images/sidebanners/city-dithered.png"
-			class="hidden lg:block w-[280px] h-[1028px] shrink-0 object-cover"
-		/>
+		<SideBanner id="banner-left" />
 		<div class="flex flex-col gap-4 grow min-w-0">
 			<article class="post-body">
 				<div class="mb-8 gap-2 flex flex-col">
@@ -48,12 +51,30 @@ function formatDate(dateString: string) {
 				</div>
 			</article>
 		</div>
-		<img
-			src="/images/sidebanners/subway-dithered.png"
-			class="hidden lg:block w-[280px] h-[1028px] shrink-0 object-cover"
-		/>
+		<SideBanner id="banner-right" />
 	</main>
 </Layout>
+
+<script define:vars={{ sideBanners }}>
+	function setRandomBanners() {
+		const left = document.getElementById("banner-left");
+		const right = document.getElementById("banner-right");
+		if (!left || !right || sideBanners.length < 2) return;
+
+		const first = Math.floor(Math.random() * sideBanners.length);
+		let second = Math.floor(Math.random() * (sideBanners.length - 1));
+		if (second >= first) second++;
+
+		left.style.backgroundImage = `url(${sideBanners[first]})`;
+		right.style.backgroundImage = `url(${sideBanners[second]})`;
+	}
+
+	if (document.readyState === "loading") {
+		document.addEventListener("DOMContentLoaded", setRandomBanners);
+	} else {
+		setRandomBanners();
+	}
+</script>
 
 <style>
 	/* only affects h2 inside this page’s content */

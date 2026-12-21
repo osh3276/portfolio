@@ -46,7 +46,7 @@
 	}
 
 	li {
-		@apply text-xl font-['Verdana',serif] mt-[-1];
+		@apply text-lg font-['Verdana',serif];
 	}
 
 	.split {

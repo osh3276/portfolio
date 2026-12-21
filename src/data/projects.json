@@ -2,12 +2,12 @@
 	{
 		"href": "https://github.com/osh3276/tomato",
 		"title": "tomato",
-		"subtitle": "Pomodoro timer made with Go."
+		"subtitle": "Lightweight CLI pomodoro timer made with Go."
 	},
 	{
 		"href": "https://github.com/osh3276/cynthium",
 		"title": "cynthium",
-		"subtitle": "A tool for planning lunar rover traversals. Created during my time at Western University as an undergraduate researcher."
+		"subtitle": "A tool for planning lunar rover traversals. Created during my time at Western University as an undergraduate researcher in the Summer of 2026."
 	},
 	{
 		"href": "https://summerhacks.ca/",
@@ -17,17 +17,17 @@
 	{
 		"href": "https://github.com/osh3276/spolf",
 		"title": "spolf",
-		"subtitle": "A mini-golf game made with MonoGame. Still a work in progress."
+		"subtitle": "A mini-golf game made with SDL3. Still a work in progress."
 	},
 	{
 		"href": "https://www.hackcanada.org/",
 		"title": "hackcanada",
-		"subtitle": "Website for HackCanada, a student organized hackathon in Canada."
+		"subtitle": "Website for HackCanada, a student organized hackathon in Canada. The current website is not the one I worked on, I quit the team in early 2026."
 	},
 	{
 		"href": "https://hack404.dev/",
 		"title": "hack404",
-		"subtitle": "Website for hack404, a Toronto-based hackathon."
+		"subtitle": "Website for hack404, a Toronto-based hackathon. The current website is not the one I worked on, the hackathon was passed onto high school students in 2026."
 	},
 	{
 		"href": "https://github.com/osh3276/boids",

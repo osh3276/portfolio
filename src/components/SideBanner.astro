@@ -1,0 +1,16 @@
+---
+interface Props {
+	src?: string;
+	position?: string;
+	id?: string;
+}
+
+const { src, position = "50%", id } = Astro.props;
+---
+
+<div
+	id={id}
+	class="hidden lg:block w-[280px] min-h-[1028px] shrink-0 bg-repeat-y"
+	style={`${src ? `background-image: url(${src}); ` : ""}background-size: auto 1028px; background-position: ${position} 0;`}
+	aria-hidden="true"
+></div>

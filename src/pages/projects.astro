@@ -1,15 +1,13 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import SideBanner from "../components/SideBanner.astro";
 import projects from "../data/projects.json";
 ---
 
 <Layout title="Projects - Oliver Huang">
 	<main class="flex gap-8 py-7.5 px-6 lg:px-0 w-full h-full grow">
-		<img
-			src="/images/sidebanners/university.png"
-			class="hidden lg:block w-[280px] h-[1028px] shrink-0 object-cover"
-		/>
-		<div class="flex flex-col gap-8 grow min-w-0">
+		<SideBanner src="/images/sidebanners/bladerunner.png" />
+		<div class="flex flex-col gap-4 grow min-w-0">
 			<h1>projects</h1>
 			<section class="flex flex-col">
 				{projects.map((project) => (
@@ -22,9 +20,6 @@ import projects from "../data/projects.json";
 				))}
 			</section>
 		</div>
-		<img
-			src="/images/sidebanners/city-dithered.png"
-			class="hidden lg:block w-[280px] h-[1028px] shrink-0 object-cover"
-		/>
+		<SideBanner src="/images/sidebanners/rice.png" />
 	</main>
 </Layout>

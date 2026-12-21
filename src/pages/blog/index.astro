@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import SideBanner from "../../components/SideBanner.astro";
 import { getCollection } from "astro:content";
 
 const posts = (await getCollection("blog")).sort(
@@ -36,17 +37,14 @@ function formatDate(dateString: string) {
 
 <Layout title="Blog - Oliver Huang">
 	<main class="flex gap-8 py-7.5 px-6 lg:px-0 w-full h-full grow">
-		<img
-			src="/images/sidebanners/subway-dithered.png"
-			class="hidden lg:block w-[280px] h-[1028px] shrink-0 object-cover"
-		/>
+		<SideBanner src="/images/sidebanners/rice.png" />
 		<div class="flex flex-col gap-2 grow min-w-0">
 			<h1 class="mb-4">blog</h1>
-			<p class="mb-8 text-lg">
+			<p class="mb-4 text-lg">
 				a collection of my "this isn't new you're just 20" essays,
 				rants, and general thoughts.
 			</p>
-			<section class="flex flex-col gap-8">
+			<section class="flex flex-col gap-4">
 				{groups.map((group) => (
 					<div class="flex flex-col">
 						<h2 class="mb-2">{group.label}</h2>
@@ -69,9 +67,6 @@ function formatDate(dateString: string) {
 				))}
 			</section>
 		</div>
-		<img
-			src="/images/sidebanners/city-dithered.png"
-			class="hidden lg:block w-[280px] h-[1028px] shrink-0 object-cover"
-		/>
+		<SideBanner src="/images/sidebanners/city-dithered.png" />
 	</main>
 </Layout>
